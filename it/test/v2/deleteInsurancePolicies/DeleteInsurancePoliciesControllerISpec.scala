@@ -1,5 +1,5 @@
 /*
- * Copyright 2023 HM Revenue & Customs
+ * Copyright 2026 HM Revenue & Customs
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -39,6 +39,7 @@ class DeleteInsurancePoliciesControllerISpec extends InsuranceBaseISpec {
         val response: WSResponse = await(request().delete())
         response.status shouldBe NO_CONTENT
         response.body shouldBe ""
+        response.header("X-CorrelationId").nonEmpty shouldBe true
       }
 
       "any valid request is made for a Tax Year Specific (TYS) tax yea" in new TysIfsTest {
@@ -50,6 +51,7 @@ class DeleteInsurancePoliciesControllerISpec extends InsuranceBaseISpec {
         val response: WSResponse = await(request().delete())
         response.status shouldBe NO_CONTENT
         response.body shouldBe ""
+        response.header("X-CorrelationId").nonEmpty shouldBe true
       }
     }
 
@@ -67,6 +69,7 @@ class DeleteInsurancePoliciesControllerISpec extends InsuranceBaseISpec {
             response.status shouldBe expectedStatus
             response.json shouldBe Json.toJson(expectedBody)
             response.header("Content-Type") shouldBe Some("application/json")
+            response.header("X-CorrelationId").nonEmpty shouldBe true
           }
         }
 
@@ -91,6 +94,7 @@ class DeleteInsurancePoliciesControllerISpec extends InsuranceBaseISpec {
             response.status shouldBe expectedStatus
             response.json shouldBe Json.toJson(expectedBody)
             response.header("Content-Type") shouldBe Some("application/json")
+            response.header("X-CorrelationId").nonEmpty shouldBe true
           }
         }
 
