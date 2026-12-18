@@ -1,5 +1,5 @@
 /*
- * Copyright 2023 HM Revenue & Customs
+ * Copyright 2026 HM Revenue & Customs
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -44,6 +44,7 @@ class RetrieveInsurancePoliciesControllerISpec extends InsuranceBaseISpec {
         response.status shouldBe OK
         response.json shouldBe fullRetrieveInsurancePoliciesResponse
         response.header("Content-Type") shouldBe Some("application/json")
+        response.header("X-CorrelationId").nonEmpty shouldBe true
       }
 
       "any valid request with a Tax Year Specific (TYS) tax year is made" in new TysIfsTest {
@@ -59,6 +60,7 @@ class RetrieveInsurancePoliciesControllerISpec extends InsuranceBaseISpec {
         response.status shouldBe OK
         response.json shouldBe fullRetrieveInsurancePoliciesResponse
         response.header("Content-Type") shouldBe Some("application/json")
+        response.header("X-CorrelationId").nonEmpty shouldBe true
       }
     }
 
@@ -81,6 +83,7 @@ class RetrieveInsurancePoliciesControllerISpec extends InsuranceBaseISpec {
             response.status shouldBe expectedStatus
             response.json shouldBe Json.toJson(expectedBody)
             response.header("Content-Type") shouldBe Some("application/json")
+            response.header("X-CorrelationId").nonEmpty shouldBe true
           }
         }
 
@@ -108,6 +111,7 @@ class RetrieveInsurancePoliciesControllerISpec extends InsuranceBaseISpec {
             response.status shouldBe expectedStatus
             response.json shouldBe Json.toJson(expectedBody)
             response.header("Content-Type") shouldBe Some("application/json")
+            response.header("X-CorrelationId").nonEmpty shouldBe true
           }
         }
 
